@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">PROJECT</string>
+    <string name="toast_selected">Bạn chọn: %1$s</string>
 </resources>

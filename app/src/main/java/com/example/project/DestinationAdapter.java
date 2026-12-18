@@ -14,7 +14,7 @@ import java.util.List;
 public class DestinationAdapter extends RecyclerView.Adapter<DestinationAdapter.ViewHolder> {
 
     private List<Destination> destinationList;
-    private OnItemClickListener listener;
+    private final OnItemClickListener listener;
     public interface OnItemClickListener {
         void onItemClick(Destination destination);
     }
@@ -40,7 +40,9 @@ public class DestinationAdapter extends RecyclerView.Adapter<DestinationAdapter.
         holder.tvDescription.setText(dest.getDescription());
         holder.imgDestination.setImageResource(dest.getImageResId());
 
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(dest));
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(dest);
+        });
     }
 
     @Override

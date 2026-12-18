@@ -2,6 +2,7 @@ package com.example.project;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -34,6 +35,16 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                editEmail.setError("Email không hợp lệ");
+                return;
+            }
+            if (password.length() < 6) {
+                editPassword.setError("Mật khẩu tối thiểu 6 ký tự");
+                return;
+            }
+
+            // TODO: thay bằng xác thực thật (Firebase Auth / API). Hiện chỉ là demo.
             String role = "user";
 
             if (email.equalsIgnoreCase("admin@gmail.com")) {

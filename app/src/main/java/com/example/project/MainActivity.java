@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_home) {
                 drawerLayout.closeDrawer(GravityCompat.START);
             } else if (id == R.id.nav_destinations) {
-                Toast.makeText(this, "Tất cả địa danh", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(MainActivity.this, AllDestinationsActivity.class));
             } else if (id == R.id.nav_flight) {
                 Toast.makeText(this, "Vé máy bay", Toast.LENGTH_SHORT).show();
             } else if (id == R.id.nav_weather) {
@@ -77,17 +77,14 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        allDestinations = new ArrayList<>();
-        allDestinations.add(new Destination("Vịnh Hạ Long", "Quảng Ninh", "Kỳ quan thiên nhiên thế giới","top1", R.drawable.vhl));
-        allDestinations.add(new Destination("Phố cổ Hội An", "Quảng Nam", "Di sản văn hóa thế giới","top2", R.drawable.pcha));
-        allDestinations.add(new Destination("Đà Lạt", "Lâm Đồng", "Thành phố ngàn hoa","top3", R.drawable.dpq));
+        allDestinations = Database.getPopular(3);
 
         recyclerPopular.setLayoutManager(new LinearLayoutManager(this));
         recyclerPopular.setHasFixedSize(true);
         recyclerPopular.setNestedScrollingEnabled(false);
-        List<Destination> top3 = new ArrayList<>(allDestinations.subList(0, Math.min(3, allDestinations.size())));
-        adapter = new DestinationAdapter(top3, destination ->
-                Toast.makeText(this, "Bạn chọn: " + destination.getName(), Toast.LENGTH_SHORT).show());
+        adapter = new DestinationAdapter(new ArrayList<>(allDestinations), destination ->
+                Toast.makeText(this, getString(R.string.toast_selected, destination.getName()),
+                        Toast.LENGTH_SHORT).show());
         recyclerPopular.setAdapter(adapter);
 
         findViewById(R.id.btnFlight).setOnClickListener(v -> Toast.makeText(this, "Vé máy bay đang phát triển", Toast.LENGTH_SHORT).show());
@@ -108,14 +105,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void filter(String text) {
-        List<Destination> filtered = new ArrayList<>();
-        for (Destination d : allDestinations) {
-            if (d.getName().toLowerCase().contains(text.toLowerCase()) ||
-                    d.getLocation().toLowerCase().contains(text.toLowerCase())) {
-                filtered.add(d);
-            }
-        }
-        adapter.updateList(filtered);
+        adapter.updateList(DestinationFilter.filter(allDestinations, text));
     }
-
 }
