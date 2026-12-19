@@ -30,6 +30,11 @@ public final class Database {
         return new ArrayList<>(DESTINATIONS.subList(0, Math.min(limit, DESTINATIONS.size())));
     }
 
+    public static Destination findById(String id) {
+        for (Destination d : DESTINATIONS) if (d.getId().equals(id)) return d;
+        return null;
+    }
+
     public static void addDestination(Destination d) {
         DESTINATIONS.add(d);
     }

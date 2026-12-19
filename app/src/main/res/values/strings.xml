@@ -1,4 +1,11 @@
 <resources>
     <string name="app_name">PROJECT</string>
     <string name="toast_selected">Bạn chọn: %1$s</string>
+    <string name="err_no_app">Không tìm thấy ứng dụng để mở liên kết này</string>
+    <string name="guest">Khách</string>
+    <string name="not_logged_in">Chưa đăng nhập</string>
+    <string name="login">Đăng nhập</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logged_out">Đã đăng xuất</string>
+    <string name="about_message">Ứng dụng khám phá địa danh du lịch Việt Nam.\nPhiên bản 1.0</string>
 </resources>

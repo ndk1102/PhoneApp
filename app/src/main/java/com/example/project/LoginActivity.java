@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginActivity extends AppCompatActivity {
@@ -16,6 +17,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        UiUtils.applyInsets(this);
 
         ImageView btnBack = findViewById(R.id.btnBack);
         Button btnLogin = findViewById(R.id.btnLogin);
@@ -28,41 +30,61 @@ public class LoginActivity extends AppCompatActivity {
 
         btnLogin.setOnClickListener(v -> {
             String email = editEmail.getText().toString().trim();
-            String password = editPassword.getText().toString().trim();
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập đầy đủ Email và Mật khẩu", Toast.LENGTH_SHORT).show();
-                return;
-            }
+            String password = editPassword.getText().toString();
 
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 editEmail.setError("Email không hợp lệ");
                 return;
             }
-            if (password.length() < 6) {
-                editPassword.setError("Mật khẩu tối thiểu 6 ký tự");
+            if (password.isEmpty()) {
+                editPassword.setError("Vui lòng nhập mật khẩu");
                 return;
             }
-
-            // TODO: thay bằng xác thực thật (Firebase Auth / API). Hiện chỉ là demo.
-            String role = "user";
-
-            if (email.equalsIgnoreCase("admin@gmail.com")) {
-                role = "admin";
+            if (!AuthStore.login(this, email, password)) {
+                Toast.makeText(this, "Sai email hoặc mật khẩu", Toast.LENGTH_SHORT).show();
+                return;
             }
-
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-            intent.putExtra("USER_ROLE", role);
-            startActivity(intent);
-            finish();
+            finish(); // quay lại màn hình trước, MainActivity tự cập nhật thông tin tài khoản
         });
 
         txtGoToRegister.setOnClickListener(v ->
-                startActivity(new Intent(LoginActivity.this, RegisterActivity.class))
-        );
+                startActivity(new Intent(this, RegisterActivity.class)));
 
-        txtForgotPassword.setOnClickListener(v ->
-                Toast.makeText(this, "Chức năng đang phát triển", Toast.LENGTH_SHORT).show()
-        );
+        txtForgotPassword.setOnClickListener(v -> showResetDialog(editEmail.getText().toString().trim()));
+    }
+
+    /** Đặt lại mật khẩu cục bộ (demo: chưa có server để gửi email xác minh). */
+    private void showResetDialog(String prefillEmail) {
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+
+        EditText email = new EditText(this);
+        email.setHint("Email đã đăng ký");
+        email.setInputType(android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        email.setText(prefillEmail);
+        EditText pw = new EditText(this);
+        pw.setHint("Mật khẩu mới (tối thiểu 6 ký tự)");
+        pw.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        box.addView(email);
+        box.addView(pw);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Quên mật khẩu")
+                .setView(box)
+                .setNegativeButton("Hủy", null)
+                .setPositiveButton("Đặt lại", (d, w) -> {
+                    String e = email.getText().toString().trim();
+                    String p = pw.getText().toString();
+                    if (p.length() < 6) {
+                        Toast.makeText(this, "Mật khẩu tối thiểu 6 ký tự", Toast.LENGTH_SHORT).show();
+                    } else if (AuthStore.resetPassword(this, e, p)) {
+                        Toast.makeText(this, "Đã đặt lại mật khẩu", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Email chưa được đăng ký", Toast.LENGTH_SHORT).show();
+                    }
+                }).show();
     }
 }

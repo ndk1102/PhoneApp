@@ -40,9 +40,19 @@ public class DestinationAdapter extends RecyclerView.Adapter<DestinationAdapter.
         holder.tvDescription.setText(dest.getDescription());
         holder.imgDestination.setImageResource(dest.getImageResId());
 
+        bindHeart(holder.btnFavorite, dest.isFavorite());
+        holder.btnFavorite.setOnClickListener(v -> {
+            dest.setFavorite(!dest.isFavorite());
+            bindHeart(holder.btnFavorite, dest.isFavorite());
+        });
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onItemClick(dest);
         });
+    }
+
+    static void bindHeart(ImageView view, boolean favorite) {
+        view.setImageResource(favorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
     }
 
     @Override
@@ -56,12 +66,13 @@ public class DestinationAdapter extends RecyclerView.Adapter<DestinationAdapter.
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        ImageView imgDestination;
+        ImageView imgDestination, btnFavorite;
         TextView tvName, tvLocation, tvDescription;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             imgDestination = itemView.findViewById(R.id.imgDestination);
+            btnFavorite = itemView.findViewById(R.id.btnFavorite);
             tvName = itemView.findViewById(R.id.txtName);
             tvLocation = itemView.findViewById(R.id.txtLocation);
             tvDescription = itemView.findViewById(R.id.txtDescription);

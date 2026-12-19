@@ -26,7 +26,9 @@
                 android:layout_height="40dp"
                 android:layout_centerVertical="true"
                 android:src="@drawable/multiple_option"
-                android:contentDescription="Menu" />
+                android:contentDescription="Menu"
+                android:clickable="true"
+                android:focusable="true" />
 
             <TextView
                 android:id="@+id/menuTitle"
@@ -45,7 +47,9 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:src="@drawable/user_icon"
-                android:contentDescription="Tài khoản" />
+                android:contentDescription="Tài khoản"
+                android:clickable="true"
+                android:focusable="true" />
         </RelativeLayout>
 
         <LinearLayout
@@ -96,11 +100,12 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:focusable="true">
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/black_square"
+                    android:background="@drawable/bg_utility_tile"
                     android:src="@drawable/airplane_icon"
                     android:padding="14dp"
                     android:contentDescription="Vé máy bay" />
@@ -121,11 +126,12 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:focusable="true">
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/black_square"
+                    android:background="@drawable/bg_utility_tile"
                     android:src="@drawable/time_icon"
                     android:padding="14dp"
                     android:contentDescription="Thời tiết" />
@@ -146,11 +152,12 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:focusable="true">
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/black_square"
+                    android:background="@drawable/bg_utility_tile"
                     android:src="@drawable/stock_icon"
                     android:padding="14dp"
                     android:contentDescription="Chứng khoán" />
@@ -171,11 +178,12 @@
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:focusable="true">
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/black_square"
+                    android:background="@drawable/bg_utility_tile"
                     android:src="@drawable/map_icon"
                     android:padding="14dp"
                     android:contentDescription="Bản đồ" />
